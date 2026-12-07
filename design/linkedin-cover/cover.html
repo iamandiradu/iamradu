@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>LinkedIn cover · FIX|E DUCK</title>
+<!-- LinkedIn cover: 1584 x 396. Render with render.sh (2x, 3168 x 792). -->
+<style>
+  @font-face {
+    font-family: 'Plex';
+    font-weight: 400;
+    src: url('../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Plex';
+    font-weight: 500;
+    src: url('../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Grotesk';
+    font-weight: 300 700;
+    src: url('../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  }
+
+  :root {
+    --paper: #123a6e;
+    --ink: #e9f2ff;
+    --ink-dim: #a9c2e6;
+    --line: rgba(233, 242, 255, 0.55);
+    --grid-minor: rgba(233, 242, 255, 0.06);
+    --grid-major: rgba(233, 242, 255, 0.13);
+    --duck: #ffd23f;
+    --duck-ink: #3a2c00;
+    --beak: #ff8a3d;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; }
+
+  .cover {
+    position: relative;
+    width: 1584px;
+    height: 396px;
+    overflow: hidden;
+    color: var(--ink);
+    font-family: 'Grotesk', system-ui, sans-serif;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse at 70% 50%, rgba(255, 255, 255, 0.05), transparent 60%),
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid-minor) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+    background-size: 100% 100%, 96px 96px, 96px 96px, 16px 16px, 16px 16px;
+    background-position: 0 0, -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+  }
+
+  /* Drawing border with registration ticks */
+  .frame {
+    position: absolute;
+    inset: 16px;
+    border: 1px solid var(--line);
+  }
+  .frame::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(233, 242, 255, 0.18);
+  }
+
+  .mono {
+    font-family: 'Plex', ui-monospace, monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .kicker {
+    position: absolute;
+    top: 36px;
+    left: 44px;
+    font-size: 13px;
+    color: var(--ink-dim);
+  }
+
+  .zone {
+    position: absolute;
+    top: 36px;
+    font-size: 12px;
+    color: rgba(233, 242, 255, 0.35);
+  }
+
+  /* Main copy: kept right of the profile-photo overlap (bottom-left) */
+  .copy {
+    position: absolute;
+    left: 470px;
+    top: 74px;
+    width: 680px;
+  }
+
+  .brand {
+    font-family: 'Plex', ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 76px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .brand .caret { color: var(--duck); }
+
+  .rule {
+    margin: 22px 0 20px;
+    height: 1px;
+    width: 560px;
+    background: var(--line);
+    position: relative;
+  }
+  .rule::before, .rule::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    width: 1px;
+    height: 11px;
+    background: var(--line);
+  }
+  .rule::before { left: 0; }
+  .rule::after { right: 0; }
+
+  .name {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .role {
+    margin-top: 6px;
+    font-size: 19px;
+    color: var(--ink-dim);
+  }
+
+  .meta {
+    margin-top: 26px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: 14px;
+  }
+  .tag {
+    background: var(--duck);
+    color: var(--duck-ink);
+    padding: 7px 12px;
+    font-weight: 500;
+  }
+  .url {
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+  }
+
+  /* Duck */
+  .duck {
+    position: absolute;
+    right: 70px;
+    top: 34px;
+    width: 400px;
+    height: 324px;
+    color: var(--ink);
+  }
+  .duck .draw {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .duck .thin {
+    fill: none;
+    stroke: var(--ink-dim);
+    stroke-width: 1;
+  }
+  .duck .fill { fill: var(--duck); opacity: 0.92; }
+  .duck .fill .beak { fill: var(--beak); }
+  .duck text {
+    font-family: 'Plex', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    fill: var(--ink-dim);
+  }
+
+  .caption {
+    position: absolute;
+    right: 60px;
+    bottom: 34px;
+    font-size: 12px;
+    color: var(--ink-dim);
+  }
+
+  /* Title block, bottom right corner strip */
+  .stamp {
+    position: absolute;
+    left: 1150px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 250px;
+    background: rgba(233, 242, 255, 0.25);
+  }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="frame"></div>
+
+    <div class="kicker mono">DWG NO. RI-001 · Cover sheet</div>
+    <div class="zone mono" style="left: 470px">A</div>
+    <div class="zone mono" style="left: 830px">B</div>
+    <div class="zone mono" style="left: 1190px">C</div>
+
+    <div class="copy">
+      <div class="brand">FIX<span class="caret">|</span>E DUCK</div>
+      <div class="rule"></div>
+      <div class="name">Radu Iamandi</div>
+      <div class="role">Senior software engineer</div>
+      <div class="meta mono">
+        <span class="url">iamradu.ro</span>
+      </div>
+    </div>
+
+    <div class="stamp"></div>
+
+    <svg class="duck" viewBox="0 0 420 340" aria-hidden="true">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#a9c2e6" />
+        </marker>
+      </defs>
+      <g class="fill">
+        <path d="M70 170 C60 140 80 128 102 150 C130 162 170 160 200 150 C250 138 300 170 300 212 C300 260 240 282 170 282 C110 282 70 252 70 212 Z" />
+        <circle cx="240" cy="110" r="55" />
+        <path class="beak" d="M288 102 C320 96 348 108 342 122 C336 134 310 134 288 128 Z" />
+      </g>
+      <g class="draw">
+        <path d="M70 170 C60 140 80 128 102 150 C130 162 170 160 200 150 C250 138 300 170 300 212 C300 260 240 282 170 282 C110 282 70 252 70 212 Z" />
+        <circle cx="240" cy="110" r="55" />
+        <path d="M288 102 C320 96 348 108 342 122 C336 134 310 134 288 128" />
+        <path d="M290 115 C310 116 325 116 340 116" />
+        <circle cx="256" cy="96" r="7" />
+        <path d="M150 205 C170 182 222 186 232 212 C210 228 170 228 150 205 Z" />
+      </g>
+      <g class="thin">
+        <path d="M70 312 L342 312" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <path d="M70 290 L70 322 M342 135 L342 322" />
+        <path d="M386 55 L386 282" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <path d="M240 55 L396 55 M300 282 L396 282" />
+        <path d="M256 96 L300 40 L360 40" />
+        <path d="M110 160 L40 110 L10 110" />
+      </g>
+      <g>
+        <text x="206" y="330" text-anchor="middle">L 272</text>
+        <text x="398" y="172" transform="rotate(90 398 172)" text-anchor="middle">H 227</text>
+        <text x="302" y="34">Ø14 DEBUG OPTIC</text>
+        <text x="10" y="102">FLEX RUBBER</text>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>
