@@ -84,22 +84,69 @@ export type Talk = {
   notes?: string[]
 }
 
-// TODO: add the recurring Visma tech talks with titles and dates
+const flashTalk = 'Visma Flash Talks · 15 min, internal'
+
 export const talks: Talk[] = [
+  {
+    when: 'Oct 2026',
+    title: 'Personal travel agent',
+    where: flashTalk,
+    notes: [
+      'How a Claude project and a living itinerary planned my honeymoon in Japan: Booking.com searches through Chrome, a day-by-day plan by area, reminders for train tickets.',
+      'The method works for any long-running project, not just holidays.',
+    ],
+  },
+  {
+    when: 'Sep 2026',
+    title: 'ADRs: write down the why',
+    where: flashTalk,
+    notes: [
+      'Code says what, nothing says why. Architecture Decision Records keep the reasoning: one page, four sections, in the repo next to the code.',
+      'A real one from work, including a decision we reversed six days later, and why that was cheap.',
+    ],
+  },
+  {
+    when: 'Aug 2026',
+    title: 'The digital state exists. Just not on paper.',
+    where: flashTalk,
+    notes: [
+      'eDirect lists 3,482 public procedures online, but most end in a scanned PDF you print and fill in by hand. Of 7,609 forms collected, only 2.9% were fillable.',
+      'Live demo of making them fillable in the browser, with no account and no stored data.',
+    ],
+  },
+  {
+    when: 'Jul 2026',
+    title: 'AI might be overkill',
+    where: flashTalk,
+    notes: [
+      'Won an AI hackathon, then deleted the AI: Timbr, a deforestation detector that dropped AWS Bedrock for plain in-browser image processing, and why simpler won.',
+    ],
+  },
   {
     when: 'Jun 2026',
     title: 'Panel: AI integration and when to apply it in business',
     where: 'Bittnet Learning · Enterprise AI Adoption event, representing Visma',
     notes: [
-      'Reluctance towards AI is usually caution, not closed minds. It makes sense once you know the rules other departments work under.',
+      'The technical voice on a panel of business leaders, on AI adoption in Romanian companies.',
+      'From code to procedures: once you know the rules other departments work under, reluctance towards AI reads as caution, not closed minds.',
       'The hard questions: when does AI really make sense, and how do we keep growing juniors when tools take over the starter tasks?',
-      'Business strategy and the view from people building with the tech every day belong at the same table.',
+      'Business strategy and the grassroots view of people who build with the tech every day belong at the same table.',
+      'Best part: the hour after the panel, talking tech, education and the future with the audience.',
     ],
   },
   {
-    when: 'Recurring',
-    title: 'Tech talks on AI in software engineering',
-    where: 'Visma, internal',
+    when: 'Jun 2026',
+    title: 'Flash Talks: the Claude plugin',
+    where: flashTalk,
+    notes: [
+      'A Claude plugin that builds the slides for a Flash Talk, so speakers can focus on the content.',
+    ],
+  },
+  {
+    when: 'May 2026',
+    title: 'Flash Talks: kick-off',
+    where: flashTalk,
+    notes: ['Introduced the Flash Talks format: short internal talks, 15 minutes each.'],
   },
 ]
 
